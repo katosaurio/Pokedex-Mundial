@@ -1,0 +1,607 @@
+/* ========== RESET & DESIGN TOKENS ========== */
+:root {
+    --bg-base: #0b0f19;
+    --bg-surface: #111827;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --glass-bg: rgba(30, 41, 59, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.06);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+    --accent-glow: rgba(96, 165, 250, 0.15);
+    
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-display: 'Space Grotesk', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========== TEXTURA DE RUIDO (PREMIUM FEEL) ========== */
+.noise-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* ========== SCROLLBAR CUSTOM ========== */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+/* ========== UTILITIES ========== */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: var(--glass-shadow);
+}
+.hidden { display: none !important; }
+
+/* ========== HEADER ========== */
+.app-header {
+    padding: 3rem 1.5rem 1.5rem;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+.header-content h1 {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.25rem;
+}
+
+.header-content p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+}
+
+/* ========== SEARCH MODULE ========== */
+.search-module {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.search-input-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: var(--text-secondary);
+}
+
+#search {
+    width: 100%;
+    padding: 1rem 1rem 1rem 3rem;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    color: var(--text-primary);
+    transition: all 0.2s ease;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+#search:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1), inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: #34d399;
+}
+
+.pulse-dot {
+    width: 8px; height: 8px;
+    background-color: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #10b981;
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+/* ========== FILTERS ========== */
+.filters-module {
+    margin: 0 auto 2rem;
+    padding: 1.5rem;
+    max-width: 1200px;
+    width: 92%;
+}
+
+.filters-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+}
+
+.filters-header h3 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+.btn-ghost {
+    background: transparent;
+    border: 1px solid #334155;
+    color: var(--text-secondary);
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-ghost:hover {
+    background: #334155;
+    color: var(--text-primary);
+}
+
+.type-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.type-btn {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    background: rgba(255,255,255,0.05);
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+}
+
+.type-btn:hover { background: rgba(255,255,255,0.1); color: var(--text-primary); }
+
+.type-btn.active {
+    background: var(--type-color);
+    color: #fff;
+    box-shadow: 0 0 12px var(--type-color);
+    border-color: rgba(255,255,255,0.2);
+}
+
+/* ========== SKELETON LOADER ========== */
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.skeleton-card {
+    background: #1e293b;
+    background-image: linear-gradient(90deg, #1e293b 0px, #334155 40px, #1e293b 80px);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+    border-radius: 16px;
+    height: 240px;
+    border: 1px solid #334155;
+}
+
+/* ========== GRID & CARDS ========== */
+.pokedex-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+    padding: 0 1.5rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.pokemon-card {
+    background: var(--bg-surface);
+    border: 1px solid #1e293b;
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, box-shadow;
+    overflow: hidden;
+}
+
+.pokemon-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 50% 0%, var(--type-color) 0%, transparent 70%);
+    opacity: 0.05;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+}
+
+.pokemon-card:hover {
+    transform: translateY(-6px);
+    border-color: #334155;
+    box-shadow: 0 12px 24px -8px rgba(0,0,0,0.5), 0 0 0 1px var(--type-color);
+}
+
+.pokemon-card:hover::before { opacity: 0.15; }
+
+.card-id {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    z-index: 1;
+}
+
+.card-img-wrapper {
+    position: relative;
+    width: 120px; height: 120px;
+    margin: 0 auto 1rem;
+    z-index: 1;
+}
+
+.card-img-wrapper img {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    opacity: 0; /* Para el fade-in */
+}
+
+.card-img-wrapper img.loaded { opacity: 1; }
+
+.pokemon-card:hover .card-img-wrapper img { transform: scale(1.1); }
+
+.card-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    text-transform: capitalize;
+    margin-bottom: 0.8rem;
+    z-index: 1;
+    position: relative;
+}
+
+.card-types {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    z-index: 1;
+    position: relative;
+}
+
+.type-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    background: var(--type-color);
+    color: #fff;
+    letter-spacing: 0.05em;
+}
+
+/* ========== MODAL PRO ========== */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.8);
+    backdrop-filter: blur(8px);
+}
+
+.modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--bg-surface);
+    border-radius: 24px;
+    padding: 2rem;
+    transform: scale(0.95) translateY(20px);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.modal.is-open .modal-box { transform: scale(1) translateY(0); }
+
+.btn-close {
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    width: 32px; height: 32px;
+    background: #1e293b;
+    border: none;
+    border-radius: 50%;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: 0.2s;
+    z-index: 10;
+}
+.btn-close:hover { background: #ef4444; color: #fff; }
+
+.modal-nav {
+    display: flex; justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.btn-nav {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: transparent; border: none;
+    color: var(--text-secondary);
+    font-family: var(--font-sans); font-size: 0.85rem; font-weight: 500;
+    cursor: pointer; transition: color 0.2s;
+}
+.btn-nav svg { width: 16px; height: 16px; }
+.btn-nav:hover { color: var(--text-primary); }
+
+.modal-hero { text-align: center; margin-bottom: 2rem; position: relative; }
+
+.hero-image-wrapper {
+    width: 200px; height: 200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.hero-image-wrapper::before {
+    content: ''; position: absolute;
+    inset: -20px;
+    background: radial-gradient(circle, var(--type-color) 0%, transparent 60%);
+    opacity: 0.15; z-index: 0;
+}
+
+.pokemon-render {
+    width: 100%; height: 100%;
+    object-fit: contain;
+    position: relative; z-index: 1;
+    filter: drop-shadow(0 20px 20px rgba(0,0,0,0.6));
+}
+
+.hero-actions { display: flex; justify-content: center; gap: 1rem; margin-top: 1rem; }
+
+.btn-action {
+    display: flex; align-items: center; gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    background: #1e293b; border: 1px solid #334155;
+    border-radius: 8px; color: var(--text-primary);
+    font-size: 0.8rem; font-weight: 500;
+    cursor: pointer; transition: 0.2s;
+}
+.btn-action svg { width: 14px; height: 14px; }
+.btn-action:hover { background: #334155; }
+.shiny-toggle.active {
+    background: rgba(234, 179, 8, 0.1);
+    border-color: #eab308; color: #fde047;
+}
+
+.pokemon-title {
+    font-family: var(--font-display); font-size: 2.5rem;
+    text-align: center; text-transform: capitalize;
+    margin-bottom: 0.5rem;
+}
+
+.pokemon-lore {
+    text-align: center; font-size: 0.95rem; line-height: 1.6;
+    color: var(--text-secondary); margin: 1.5rem 0;
+    padding: 0 1rem; font-style: italic;
+}
+
+/* Tablas y Gráficos Modal */
+.data-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    margin-bottom: 1rem;
+}
+@media (max-width: 600px) { .data-grid { grid-template-columns: 1fr; } }
+
+.chart-wrapper, .stats-wrapper, .biometrics-grid, .evolution-module { padding: 1.5rem; }
+
+.section-title {
+    font-family: var(--font-display); font-size: 0.85rem;
+    text-transform: uppercase; color: var(--text-secondary);
+    margin-bottom: 1rem; letter-spacing: 0.05em;
+}
+
+.stat-row { margin-bottom: 0.8rem; }
+.stat-header {
+    display: flex; justify-content: space-between;
+    font-size: 0.75rem; font-weight: 600; margin-bottom: 0.3rem;
+}
+.stat-track {
+    width: 100%; height: 6px; background: #1e293b;
+    border-radius: 3px; overflow: hidden;
+}
+.stat-fill {
+    height: 100%; background: var(--type-color);
+    border-radius: 3px; width: 0; transition: width 1s ease-out;
+}
+
+.biometrics-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    text-align: center; gap: 1rem; margin-bottom: 1rem;
+}
+.bio-item p { font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.2rem; }
+.bio-item h4 { font-size: 1rem; text-transform: capitalize; }
+
+.evolution-track {
+    display: flex; align-items: center; justify-content: center;
+    gap: 1rem; flex-wrap: wrap;
+}
+.evo-step {
+    text-align: center; cursor: pointer;
+    padding: 0.5rem; border-radius: 8px; transition: 0.2s;
+}
+.evo-step:hover { background: #1e293b; }
+.evo-step img { width: 60px; height: 60px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3)); }
+.evo-step span { display: block; font-size: 0.75rem; font-weight: 600; text-transform: capitalize; margin-top: 0.5rem; }
+.evo-arrow { color: #475569; font-size: 1.2rem; }
+
+/* Corrección de scroll en el modal y gráficos */
+.chart-container {
+    max-width: 100%;
+    max-height: 300px; /* Limita la altura del gráfico */
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#stats-radar-chart {
+    max-height: 250px !important;
+}
+
+.modal-box {
+    max-height: 90vh; /* Asegura que el modal no sea más alto que la ventana */
+    overflow-y: auto; /* Scroll interno para el contenido */
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+/* ========== REGION SELECTOR ========== */
+.region-selector {
+    margin: 0 auto 1.5rem;
+    padding: 1rem 1.5rem;
+    max-width: 1200px;
+    width: 92%;
+}
+
+.region-selector h3 {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.8rem;
+}
+
+.region-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.region-btn {
+    padding: 0.4rem 1rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid #334155;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.region-btn:hover {
+    background: #334155;
+    color: white;
+}
+
+.region-btn.active {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: white;
+    box-shadow: 0 0 8px #3b82f6;
+}
+
+/* Ajuste del grid para tarjetas más pequeñas (opcional) */
+.pokedex-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+@media (max-width: 500px) {
+    .pokedex-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+}
+
+/* Etiquetas para formas especiales */
+.special-badge {
+    display: inline-block;
+    font-size: 0.6rem;
+    font-weight: bold;
+    padding: 0.2rem 0.5rem;
+    border-radius: 12px;
+    background: #f59e0b;
+    color: black;
+    margin: 0.4rem auto;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.special-badge.mega {
+    background: #ec4899;
+    color: white;
+}
+.special-badge.gmax {
+    background: #8b5cf6;
+    color: white;
+}
+.special-badge.regional {
+    background: #10b981;
+    color: white;
+}

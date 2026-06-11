@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f172a">
+    <title>Pokédex Mundial | Todas las regiones</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'></text></svg>">
+</head>
+<body>
+
+<div class="noise-overlay"></div>
+
+<header class="app-header">
+    <div class="header-content">
+        <h1>Pokédex Mundial</h1>
+        <p>Todas las regiones</p>
+    </div>
+    <div class="search-module">
+        <div class="search-input-wrapper">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="search" placeholder="Buscar Pokémon..." autocomplete="off" spellcheck="false">
+        </div>
+        <div class="status-badge">
+            <span class="pulse-dot"></span>
+            <span id="results-count">0</span> Pokémon mostrados
+        </div>
+    </div>
+</header>
+
+<div class="region-selector glass-panel">
+    <h3>Región / Categoría</h3>
+    <div id="region-buttons" class="region-filters">
+        <button data-region="kanto" class="region-btn active">Kanto</button>
+        <button data-region="johto" class="region-btn">Johto</button>
+        <button data-region="hoenn" class="region-btn">Hoenn</button>
+        <button data-region="sinnoh" class="region-btn">Sinnoh</button>
+        <button data-region="unova" class="region-btn">Unova</button>
+        <button data-region="kalos" class="region-btn">Kalos</button>
+        <button data-region="alola" class="region-btn">Alola</button>
+        <button data-region="galar" class="region-btn">Galar</button>
+        <button data-region="paldea" class="region-btn">Paldea</button>
+        <button data-region="special" class="region-btn">Formas Especiales</button>
+        <button data-region="all" class="region-btn">Todas</button>
+    </div>
+</div>
+
+<div class="filters-module glass-panel">
+    <div class="filters-header">
+        <h3>Filtro Espectral (Tipos)</h3>
+        <button id="reset-filters" class="btn-ghost">Restablecer</button>
+    </div>
+    <div id="type-filters" class="type-filters"></div>
+</div>
+
+<div id="skeleton-container" class="pokedex-grid">
+    </div>
+
+<main id="pokedex" class="pokedex-grid hidden"></main>
+
+<!-- Botón de cargar más (paginación) -->
+<div id="load-more-container" style="display: flex; justify-content: center; margin: 2rem auto; max-width: 1200px;">
+    <button id="load-more-btn" class="btn-ghost" style="background: #1e293b; padding: 0.8rem 2rem;">Cargar más Pokémon</button>
+</div>
+
+<div id="modal" class="modal" role="dialog" aria-modal="true">
+    <!-- ... (resto igual que antes) ... -->
+    <div class="modal-backdrop"></div>
+    <div class="modal-box glass-panel">
+        <button id="close" class="btn-close" aria-label="Cerrar modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+        
+        <nav class="modal-nav">
+            <button id="prev-btn" class="btn-nav">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span>Anterior</span>
+            </button>
+            <button id="next-btn" class="btn-nav">
+                <span>Siguiente</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+        </nav>
+
+        <div class="modal-hero">
+            <div class="hero-image-wrapper">
+                <img id="modal-img" class="pokemon-render" alt="Pokémon">
+            </div>
+            <div class="hero-actions">
+                <button id="toggle-shiny" class="btn-action shiny-toggle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    Variante Shiny
+                </button>
+                <button id="play-cry" class="btn-action cry-toggle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                    Reproducir Grito
+                </button>
+            </div>
+        </div>
+
+        <div class="modal-body">
+            <h2 id="modal-name" class="pokemon-title"></h2>
+            <div id="modal-types" class="types-cluster"></div>
+            <p id="modal-description" class="pokemon-lore"></p>
+            
+            <div class="data-grid">
+                <div class="chart-wrapper glass-panel">
+                    <h3 class="section-title">Análisis de Combate</h3>
+                    <canvas id="stats-radar-chart"></canvas>
+                </div>
+                
+                <div class="stats-wrapper glass-panel">
+                    <h3 class="section-title">Parámetros Vitales</h3>
+                    <div id="modal-stats" class="stats-list"></div>
+                </div>
+            </div>
+            
+            <div id="modal-extra" class="biometrics-grid glass-panel"></div>
+            
+            <div class="evolution-module glass-panel">
+                <h3 class="section-title">Línea Evolutiva</h3>
+                <div id="evolutions-container" class="evolution-track"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<div class="region-selector glass-panel">
+</body>
+</html>
+
